@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "product": {
+      "transformations": [
+        {
+          "format": "webp",
+          "resolutions": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "name": "large",
+              "prefix": "1-",
+              "quality": 85
+            },
+            {
+              "width": 800,
+              "height": 600,
+              "name": "medium",
+              "prefix": "2-",
+              "quality": 80
+            },
+            {
+              "width": 400,
+              "height": 300,
+              "name": "small",
+              "prefix": "3-",
+              "quality": 75
+            }
+          ],
+          "naming": "{prefix}{filename}.{format}"
+        }
+      ]
+    },
+    "sku": {
+      "transformations": [
+        {
+          "format": "webp",
+          "resolutions": [
+            {
+              "width": 800,
+              "height": 800,
+              "name": "square",
+              "suffix": "-square",
+              "quality": 85
+            },
+            {
+              "width": 400,
+              "height": 400,
+              "name": "thumb",
+              "suffix": "-thumb",
+              "quality": 80
+            }
+          ],
+          "naming": "{filename}{suffix}.{format}"
+        }
+      ]
+    },
+    "banner": {
+      "transformations": [
+        {
+          "format": "webp",
+          "resolutions": [
+            {
+              "width": 1920,
+              "height": 600,
+              "name": "desktop",
+              "prefix": "desktop-",
+              "quality": 90
+            },
+            {
+              "width": 768,
+              "height": 300,
+              "name": "tablet",
+              "prefix": "tablet-",
+              "quality": 85
+            },
+            {
+              "width": 375,
+              "height": 200,
+              "name": "mobile",
+              "prefix": "mobile-",
+              "quality": 80
+            }
+          ],
+          "naming": "{prefix}{filename}.{format}"
+        }
+      ]
+    }
+  }
+}
+

@@ -1,0 +1,33 @@
+{
+  "entities": {
+    "product": {
+      "requiredAttributes": ["type", "file"],
+      "allowedAttributes": ["type", "file", "label", "order", "idAtributoSimples"],
+      "allowExtraAttributes": true,
+      "entityIdPattern": "^\\d+$",
+      "maxImages": 10
+    },
+    "sku": {
+      "requiredAttributes": ["type", "file"],
+      "allowedAttributes": ["type", "file", "label", "order"],
+      "allowExtraAttributes": false,
+      "entityIdPattern": "^[A-Z0-9-]+$",
+      "maxImages": 5
+    },
+    "banner": {
+      "requiredAttributes": ["type", "file"],
+      "allowedAttributes": ["type", "file", "label", "order", "position"],
+      "allowExtraAttributes": true,
+      "entityIdPattern": "^[a-zA-Z0-9_-]+$",
+      "maxImages": 3
+    },
+    "category": {
+      "requiredAttributes": ["type", "file"],
+      "allowedAttributes": ["type", "file", "label"],
+      "allowExtraAttributes": false,
+      "entityIdPattern": "^\\d+$",
+      "maxImages": 1
+    }
+  }
+}
+

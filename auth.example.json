@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "methods": [
+    {
+      "type": "jwt",
+      "jwt": {
+        "validationType": "jwks_url",
+        "jwksUrl": "https://auth.example.com/.well-known/jwks.json",
+        "jwksCacheTTL": 3600,
+        "claimsExtraction": {
+          "tenantId": "tenant_id",
+          "userId": "sub",
+          "roles": "roles"
+        }
+      }
+    }
+  ]
+}

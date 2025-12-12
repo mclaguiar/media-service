@@ -1,0 +1,48 @@
+{
+  "enabled": true,
+  "identification": {
+    "method": "jwt",
+    "jwtAttribute": "tenant_id"
+  }
+}
+
+// Exemplos de outras formas de identificação de tenant:
+
+// 1. Via header HTTP:
+// {
+//   "enabled": true,
+//   "identification": {
+//     "method": "header",
+//     "headerName": "X-Tenant-ID"
+//   }
+// }
+
+// 2. Via subdomain:
+// {
+//   "enabled": true,
+//   "identification": {
+//     "method": "subdomain",
+//     "subdomainPattern": "{tenant}.example.com"
+//   }
+// }
+
+// 3. Via path:
+// {
+//   "enabled": true,
+//   "identification": {
+//     "method": "path",
+//     "pathPrefix": "/tenants/{tenant}/"
+//   }
+// }
+
+// 4. Multitenancy desabilitado:
+// {
+//   "enabled": false,
+//   "identification": {
+//     "method": "header"
+//   }
+// }
+
+// IMPORTANTE: Quando multitenancy está habilitado (enabled: true), o tenant é OBRIGATÓRIO.
+// Se o tenant não for encontrado/informado, a requisição será rejeitada com erro 400.
+
