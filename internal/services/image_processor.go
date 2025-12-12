@@ -2,6 +2,8 @@ package services
 
 import (
 	"bytes"
+	"crypto/md5"
+	"encoding/hex"
 	"fmt"
 	"image"
 	"io"
@@ -36,6 +38,7 @@ type ProcessedImageResult struct {
 	OriginalHeight int            // Altura da imagem original
 	OriginalSize   int64          // Tamanho do arquivo original em bytes
 	Variants       []ImageVariant // Variações geradas
+	ContentHash    string         // Hash do conteúdo original para cache busting
 }
 
 // ImageVariant representa uma variação de imagem gerada
@@ -76,6 +79,9 @@ func (p *ImageProcessor) ProcessImage(
 	originalHeight := bounds.Dy()
 	originalSize := int64(len(imgData))
 
+	// Calcular hash do conteúdo para cache busting
+	contentHash := p.calculateContentHash(imgData)
+
 	// Verificar se há transformações configuradas para esta entidade (thread-safe)
 	transformations := p.config.GetTransformations(entity)
 	if len(transformations) == 0 {
@@ -86,6 +92,7 @@ func (p *ImageProcessor) ProcessImage(
 			OriginalHeight: originalHeight,
 			OriginalSize:   originalSize,
 			Variants:       []ImageVariant{},
+			ContentHash:    contentHash,
 		}, nil
 	}
 
@@ -96,11 +103,13 @@ func (p *ImageProcessor) ProcessImage(
 			"type":   "original",
 			"width":  fmt.Sprintf("%d", originalWidth),
 			"height": fmt.Sprintf("%d", originalHeight),
+			"hash":   contentHash, // Adicionar hash aos metadados
 		},
 		Tags: map[string]string{
 			"Type":   "original",
 			"Width":  fmt.Sprintf("%d", originalWidth),
 			"Height": fmt.Sprintf("%d", originalHeight),
+			"Hash":   contentHash, // Adicionar hash às tags
 		},
 	}
 
@@ -123,6 +132,7 @@ func (p *ImageProcessor) ProcessImage(
 				entity,
 				entityID,
 				originalFilename,
+				contentHash, // Passar hash para generateVariant
 			)
 			if err != nil {
 				return nil, fmt.Errorf("erro ao gerar variação: %w", err)
@@ -138,6 +148,7 @@ func (p *ImageProcessor) ProcessImage(
 		OriginalHeight: originalHeight,
 		OriginalSize:   originalSize,
 		Variants:       variants,
+		ContentHash:    contentHash, // Incluir hash no resultado
 	}, nil
 }
 
@@ -150,12 +161,13 @@ func (p *ImageProcessor) generateVariant(
 	entity string,
 	entityID string,
 	originalFilename string,
+	contentHash string, // Hash do conteúdo original para cache busting
 ) (*ImageVariant, error) {
 	// Redimensionar a imagem
 	resized := imaging.Resize(img, resolution.Width, resolution.Height, imaging.Lanczos)
 
-	// Gerar o nome do arquivo transformado
-	transformedFilename := transformation.BuildTransformedFilename(originalFilename, resolution)
+	// Gerar o nome do arquivo transformado (com hash para cache busting)
+	transformedFilename := transformation.BuildTransformedFilename(originalFilename, resolution, contentHash)
 
 	// Construir a chave de armazenamento
 	variantKey := p.buildVariantKey(tenantID, entity, entityID, transformedFilename)
@@ -259,4 +271,17 @@ func (p *ImageProcessor) buildOriginalKey(tenantID string, entity string, entity
 // buildVariantKey constrói a chave para uma variação
 func (p *ImageProcessor) buildVariantKey(tenantID string, entity string, entityID string, filename string) string {
 	return filepath.Join(tenantID, entity, entityID, filename)
+}
+
+// calculateContentHash calcula o hash MD5 do conteúdo do arquivo para cache busting
+// Retorna os primeiros 12 caracteres do hash (balance entre tamanho e unicidade)
+func (p *ImageProcessor) calculateContentHash(data []byte) string {
+	hash := md5.Sum(data)
+	hashStr := hex.EncodeToString(hash[:])
+	// Retornar apenas primeiros 12 caracteres (suficiente para evitar colisões práticas)
+	// Pode ser configurado no futuro se necessário
+	if len(hashStr) > 12 {
+		return hashStr[:12]
+	}
+	return hashStr
 }

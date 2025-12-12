@@ -4,6 +4,7 @@
       "transformations": [
         {
           "format": "webp",
+          "naming": "{prefix}{filename}-{hash}.{format}",
           "resolutions": [
             {
               "width": 1920,
@@ -26,66 +27,30 @@
               "prefix": "3-",
               "quality": 75
             }
-          ],
-          "naming": "{prefix}{filename}.{format}"
-        }
-      ]
-    },
-    "sku": {
-      "transformations": [
-        {
-          "format": "webp",
-          "resolutions": [
-            {
-              "width": 800,
-              "height": 800,
-              "name": "square",
-              "suffix": "-square",
-              "quality": 85
-            },
-            {
-              "width": 400,
-              "height": 400,
-              "name": "thumb",
-              "suffix": "-thumb",
-              "quality": 80
-            }
-          ],
-          "naming": "{filename}{suffix}.{format}"
-        }
-      ]
-    },
-    "banner": {
-      "transformations": [
-        {
-          "format": "webp",
-          "resolutions": [
-            {
-              "width": 1920,
-              "height": 600,
-              "name": "desktop",
-              "prefix": "desktop-",
-              "quality": 90
-            },
-            {
-              "width": 768,
-              "height": 300,
-              "name": "tablet",
-              "prefix": "tablet-",
-              "quality": 85
-            },
-            {
-              "width": 375,
-              "height": 200,
-              "name": "mobile",
-              "prefix": "mobile-",
-              "quality": 80
-            }
-          ],
-          "naming": "{prefix}{filename}.{format}"
+          ]
         }
       ]
     }
   }
 }
 
+// Exemplos de uso do wildcard {hash} ou {cachebust}:
+//
+// 1. Hash como sufixo:
+//    "naming": "{prefix}{filename}-{hash}.{format}"
+//    Resultado: "1-imagem-a1b2c3d4e5f6.webp"
+//
+// 2. Hash como prefixo:
+//    "naming": "{hash}-{filename}.{format}"
+//    Resultado: "a1b2c3d4e5f6-imagem.webp"
+//
+// 3. Hash no meio:
+//    "naming": "{filename}-{hash}-{resolution}.{format}"
+//    Resultado: "imagem-a1b2c3d4e5f6-large.webp"
+//
+// 4. Sem hash (se não usar {hash} ou {cachebust}, o nome não terá hash):
+//    "naming": "{prefix}{filename}.{format}"
+//    Resultado: "1-imagem.webp"
+//
+// IMPORTANTE: O hash é calculado do conteúdo do arquivo original (MD5, 12 caracteres).
+// Quando o arquivo é atualizado, o hash muda automaticamente, forçando o CDN a buscar a nova versão.

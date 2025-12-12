@@ -27,7 +27,7 @@
               "quality": 75
             }
           ],
-          "naming": "{prefix}-{filename}"
+          "naming": "{prefix}-{filename}-{hash}"
         }
       ]
     },
@@ -51,7 +51,7 @@
               "quality": 80
             }
           ],
-          "naming": "{filename}{suffix}"
+          "naming": "{filename}{suffix}-{hash}"
         }
       ]
     },
@@ -82,7 +82,7 @@
               "quality": 80
             }
           ],
-          "naming": "{prefix}{filename}"
+          "naming": "{prefix}{filename}-{hash}"
         }
       ]
     }

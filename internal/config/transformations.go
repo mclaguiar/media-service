@@ -38,7 +38,8 @@ type Resolution struct {
 }
 
 // BuildTransformedFilename constrói o nome do arquivo transformado baseado no padrão de nomenclatura
-func (t *Transformation) BuildTransformedFilename(originalFilename string, resolution Resolution) string {
+// contentHash é opcional e usado para cache busting (pode ser vazio)
+func (t *Transformation) BuildTransformedFilename(originalFilename string, resolution Resolution, contentHash string) string {
 	ext := filepath.Ext(originalFilename)
 	baseName := strings.TrimSuffix(originalFilename, ext)
 
@@ -60,6 +61,16 @@ func (t *Transformation) BuildTransformedFilename(originalFilename string, resol
 		filename = strings.ReplaceAll(filename, "{suffix}", resolution.Suffix)
 	} else {
 		filename = strings.ReplaceAll(filename, "{suffix}", "")
+	}
+
+	// Substituir hash/cachebust (para cache busting em CDN)
+	if contentHash != "" {
+		filename = strings.ReplaceAll(filename, "{hash}", contentHash)
+		filename = strings.ReplaceAll(filename, "{cachebust}", contentHash)
+	} else {
+		// Se não houver hash, remover os wildcards
+		filename = strings.ReplaceAll(filename, "{hash}", "")
+		filename = strings.ReplaceAll(filename, "{cachebust}", "")
 	}
 
 	// Substituir formato (se ainda não foi substituído)
