@@ -199,11 +199,11 @@ func (h *StatusHandler) buildStatus() map[string]interface{} {
 		}
 		if h.config.TenantConfig.Enabled {
 			tenantStatus["identification"] = map[string]interface{}{
-				"method":        h.config.TenantConfig.Identification.Method,
-				"headerName":   h.config.TenantConfig.Identification.HeaderName,
-				"jwtAttribute": h.config.TenantConfig.Identification.JWTAttribute,
+				"method":           h.config.TenantConfig.Identification.Method,
+				"headerName":       h.config.TenantConfig.Identification.HeaderName,
+				"jwtAttribute":     h.config.TenantConfig.Identification.JWTAttribute,
 				"subdomainPattern": h.config.TenantConfig.Identification.SubdomainPattern,
-				"pathPrefix":   h.config.TenantConfig.Identification.PathPrefix,
+				"pathPrefix":       h.config.TenantConfig.Identification.PathPrefix,
 			}
 			tenantStatus["tenantRequired"] = true
 		}
@@ -216,8 +216,8 @@ func (h *StatusHandler) buildStatus() map[string]interface{} {
 		for name, config := range h.config.EntitiesConfig.Entities {
 			entities[name] = map[string]interface{}{
 				"maxImages":            config.MaxImages,
-				"requiredAttributes":  config.RequiredAttributes,
-				"allowedAttributes":   config.AllowedAttributes,
+				"requiredAttributes":   config.RequiredAttributes,
+				"allowedAttributes":    config.AllowedAttributes,
 				"allowExtraAttributes": config.AllowExtraAttributes,
 				"entityIdPattern":      config.EntityIDPattern,
 			}
@@ -239,11 +239,11 @@ func (h *StatusHandler) buildStatus() map[string]interface{} {
 				resolutions := make([]map[string]interface{}, 0, len(t.Resolutions))
 				for _, r := range t.Resolutions {
 					resolutions = append(resolutions, map[string]interface{}{
-						"name":   r.Name,
-						"width":  r.Width,
-						"height": r.Height,
-						"prefix": r.Prefix,
-						"suffix": r.Suffix,
+						"name":    r.Name,
+						"width":   r.Width,
+						"height":  r.Height,
+						"prefix":  r.Prefix,
+						"suffix":  r.Suffix,
 						"quality": r.Quality,
 					})
 				}
@@ -268,4 +268,3 @@ func (h *StatusHandler) buildStatus() map[string]interface{} {
 
 	return status
 }
-
